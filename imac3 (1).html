@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروپوزال رسمی شرکت هوش مصنوعی iMac3</title>
+    <!-- Tailwind CSS & Custom Theme Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        olive: {
+                            50: '#f4f6f0',
+                            100: '#e6ebda',
+                            200: '#ccd8b5',
+                            600: '#5c742d',
+                            700: '#4a5d23',
+                            800: '#3b4a1c',
+                            900: '#2d3915',
+                        },
+                        sage: {
+                            50: '#f7f8f5',
+                            100: '#eeede4',
+                            505: '#8e9775',
+                            600: '#737c59',
+                            700: '#5b6345',
+                        },
+                        cream: {
+                            50: '#fdfcf7',
+                            100: '#faf8f0',
+                            200: '#f4f0df',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Import Map for Google GenAI SDK (Gemini Live API) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.run/@google/genai"
+      }
+    }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #FDFCF7;
+            color: #2C2C2C;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: #4A5D23;
+            transition: width 0.3s ease;
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #4A5D23;
+            font-weight: 700;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #ccd8b5;
+            border-radius: 20px;
+        }
+        .wave-bar {
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes bounce {
+            from { height: 4px; }
+            to { height: 24px; }
+        }
+        .boardroom-avatar {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .boardroom-avatar.active {
+            transform: scale(1.15);
+            box-shadow: 0 0 20px rgba(92, 116, 45, 0.4);
+            border-color: #5c742d;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden text-gray-800 selection:bg-olive-200">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card shadow-sm border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-reverse space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-olive-700 flex items-center justify-center text-white font-black text-lg shadow-md shadow-olive-700/20">iM</div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black text-olive-900 tracking-tight">iMac3</span>
+                    <span class="text-[10px] text-olive-600 font-bold uppercase tracking-wider">AI Solutions</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex space-x-reverse space-x-8">
+                <a href="#hero" class="nav-link text-sm text-gray-600 hover:text-olive-700 active">خانه</a>
+                <a href="#vision" class="nav-link text-sm text-gray-600 hover:text-olive-700">چشم‌انداز</a>
+                <a href="#services" class="nav-link text-sm text-gray-600 hover:text-olive-700">خدمات تعاملی</a>
+                <a href="#ai-proposal-engine" class="nav-link text-sm text-olive-700 hover:text-olive-950 font-bold flex items-center gap-1">
+                    <span class="animate-pulse w-2 h-2 rounded-full bg-olive-600"></span>
+                    راهکار اختصاصی (AI)
+                </a>
+                <a href="#impact" class="nav-link text-sm text-gray-600 hover:text-olive-700">داشبورد آمار</a>
+                <a href="#roadmap" class="nav-link text-sm text-gray-600 hover:text-olive-700">نقشه راه</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleApiSettings()" class="text-gray-500 hover:text-olive-700 transition" title="تنظیم کلید API">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </button>
+                <a href="#contact" class="hidden md:inline-flex px-5 py-2.5 bg-olive-700 text-white rounded-xl text-sm font-bold hover:bg-olive-800 transition-all shadow-md shadow-olive-700/10">شروع پروژه</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Collapsible API Configuration Banner -->
+    <div id="api-config-panel" class="fixed top-20 left-0 right-0 z-40 bg-olive-50 border-b border-olive-100 shadow-inner px-6 py-4 hidden">
+        <div class="max-w-xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-right">
+                <h5 class="text-sm font-bold text-olive-950">تنظیمات کلید اختصاصی Gemini API</h5>
+                <p class="text-[11px] text-gray-500 mt-1">بخش تعاملی به صورت پیش‌فرض فعال است. برای پایداری بیشتر و باز شدن کامل قابلیت‌های صوتی، کلید API شخصی خود را وارد نمایید.</p>
+            </div>
+            <div class="flex w-full md:w-auto gap-2">
+                <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-olive-700 w-full md:w-60">
+                <button onclick="saveApiKey()" class="bg-olive-700 hover:bg-olive-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition shrink-0">ذخیره</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="hero" class="relative pt-40 pb-24 px-6 text-center bg-gradient-to-b from-olive-100/50 via-cream-50 to-transparent">
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(#8e9775_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
+        <div class="max-w-4xl mx-auto fade-in">
+            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-bold text-olive-800 bg-olive-100 rounded-full">پیشگام هوش مصنوعی صنعتی در ایران</span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 text-gray-900 leading-tight">
+                هوش مصنوعی <span class="text-olive-700">iMac3</span><br>
+                تحول هوشمند در بطن صنعت و تجارت
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+                ما در iMac3 مرزهای یادگیری ماشین را برای خلق ارزش‌های پایدار جابجا می‌کنیم. با راهکارهای نوین پردازش زبان، بینایی ماشین و هسته تولیدی هوشمند، سازمان شما را به آینده متصل می‌کنیم.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#ai-proposal-engine" class="px-8 py-3.5 bg-olive-700 text-white font-bold rounded-2xl hover:bg-olive-800 transition-all shadow-lg shadow-olive-700/20 transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <span>✨ کارگاه پروپوزال‌ساز هوشمند (AI)</span>
+                </a>
+                <a href="#services" class="px-8 py-3.5 border-2 border-olive-700 text-olive-700 font-bold rounded-2xl hover:bg-olive-50/50 transition-all transform hover:-translate-y-0.5">بررسی خدمات هوشمند</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Overview / Vision -->
+    <section id="vision" class="py-20 px-6 max-w-6xl mx-auto">
+        <div class="bg-white p-8 md:p-12 rounded-[2rem] shadow-xl shadow-gray-100/50 border border-gray-100/80">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-sm font-bold text-olive-700 tracking-wider block mb-2 uppercase">چشم‌انداز و ماموریت ما</span>
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900 leading-snug">چرا هوش مصنوعی iMac3 شریک استراتژیک شماست؟</h2>
+                    <p class="text-gray-600 leading-8 mb-6">
+                        ما بر این باوریم که فناوری باید در خدمت بهره‌وری واقعی کسب‌وکارها قرار گیرد. سیستم‌های هوشمند iMac3 به گونه‌ای طراحی شده‌اند که به عنوان بازوی تصمیم‌گیرنده و تحلیل‌گر در کنار نیروهای متخصص شما حضور داشته باشند؛ از خودکارسازی فرآیندهای تکراری تا ارائه‌ی پیش‌بینی‌های استراتژیک بازار.
+                    </p>
+                    <div class="flex items-center space-x-reverse space-x-4 border-r-4 border-olive-700 pr-4 my-6">
+                        <p class="text-olive-800 font-bold italic">
+                            «ما هوش مصنوعی را به ابزاری ملموس، کاربردی و سودآور برای سازمان‌ها تبدیل می‌کنیم.»
+                        </p>
+                    </div>
+                </div>
+                <div class="grid gap-6">
+                    <div class="p-6 rounded-2xl bg-olive-50/40 border border-olive-100/80 flex items-start space-x-reverse space-x-4 hover:shadow-md transition-all duration-300">
+                        <div class="p-3 rounded-xl bg-white text-2xl shadow-sm">⚡</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">سرعت و دقت حداکثری</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">پردازش بی‌وقفه حجم داده‌های کلان با بالاترین استانداردهای پردازش چندرشته‌ای.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-olive-50/40 border border-olive-100/80 flex items-start space-x-reverse space-x-4 hover:shadow-md transition-all duration-300">
+                        <div class="p-3 rounded-xl bg-white text-2xl shadow-sm">🌐</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">مقیاس‌پذیری انعطاف‌پذیر</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">توسعه زیرساخت و سیستم‌ها همگام با رشد ابعاد و درخواست‌های در لحظه کسب‌وکار شما.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-olive-50/40 border border-olive-100/80 flex items-start space-x-reverse space-x-4 hover:shadow-md transition-all duration-300">
+                        <div class="p-3 rounded-xl bg-white text-2xl shadow-sm">🔒</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">امنیت و محرمانگی داده‌ها</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">ذخیره‌سازی رمزنگاری‌شده و اجرای مدل‌ها در محیط‌های کاملا ایزوله و اختصاصی.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Interactive Services -->
+    <section id="services" class="py-20 px-6 bg-olive-50/40 border-y border-olive-100/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-sm font-bold text-olive-700 tracking-wider uppercase">توانمندی‌های فنی</span>
+                <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4 text-gray-900">سبد خدمات تخصصی iMac3</h2>
+                <p class="text-gray-600 leading-relaxed">جهت مشاهده قابلیت‌ها، جزئیات فنی و دستاوردهای شاخص هر حوزه، بر روی دکمه مربوطه کلیک کنید.</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="services-grid">
+                <!-- Services Cards dynamically loaded -->
+            </div>
+
+            <!-- Detailed Panel -->
+            <div id="service-detail" class="mt-10 p-8 md:p-10 bg-white rounded-[2rem] shadow-xl shadow-olive-900/5 border border-olive-100/60 fade-in hidden">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6 pb-6 border-b border-gray-100">
+                    <div class="flex items-center space-x-reverse space-x-4">
+                        <div id="detail-icon" class="w-16 h-16 rounded-2xl bg-olive-100 text-olive-800 text-3xl flex items-center justify-center shadow-inner"></div>
+                        <div>
+                            <span class="text-xs font-bold text-olive-600 uppercase tracking-wider">سرویس تخصصی انتخاب شده</span>
+                            <h3 id="detail-title" class="text-2xl font-black text-gray-900 mt-1"></h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">آماده استقرار</span>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-olive-100 text-olive-800">نسخه v3.2</span>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 space-y-4">
+                        <h4 class="font-bold text-gray-900 text-lg">توضیحات و عملکرد فنی:</h4>
+                        <p id="detail-desc" class="text-gray-600 leading-8 text-justify"></p>
+                    </div>
+                    <div class="bg-sage-50/50 p-6 rounded-2xl border border-sage-100 space-y-4">
+                        <h4 class="font-bold text-olive-900">شاخص‌های فنی کلیدی:</h4>
+                        <ul id="detail-metrics" class="space-y-2 text-sm text-gray-600"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Gemini LLM-Powered Custom AI Solution Generator -->
+    <section id="ai-proposal-engine" class="py-24 px-6 max-w-6xl mx-auto scroll-mt-24">
+        <div class="bg-gradient-to-br from-cream-100 to-white p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-olive-200/50">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <span class="px-3 py-1 bg-olive-600 text-white rounded-full text-xs font-bold uppercase tracking-wider">هسته هوشمند پردازش چندرسانه‌ای</span>
+                <h2 class="text-3xl font-black text-gray-900 mt-4">کارگاه طراحی راهکار هوش مصنوعی اختصاصی</h2>
+                <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                    با وارد کردن صنف یا حوزه چالش کسب‌وکار خود، فرآیند مدل‌سازی و معماری هوشمند را به هسته پردازش ابری iMac3 (قدرت‌گرفته از Gemini LLM) بسپارید تا یک پروپوزال فنی و استراتژیک سفارشی به همراه طرح‌های صوتی و بصری اختصاصی دریافت کنید.
+                </p>
+            </div>
+
+            <!-- Interaction Form -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-2">صنعت / حوزه فعالیت</label>
+                    <select id="ai-industry" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-olive-700 text-sm">
+                        <option value="تولیدی و کارخانجات صنعتی">تولیدی و کارخانجات صنعتی</option>
+                        <option value="بازارهای مالی و بورس">بازارهای مالی و بورس</option>
+                        <option value="خرده‌فروشی و ایکامرس">خرده‌فروشی و تجارت الکترونیک</option>
+                        <option value="حمل و نقل و لجستیک">حمل و نقل و لجستیک</option>
+                        <option value="آموزش و یادگیری الکترونیکی">آموزش و پژوهش</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold text-gray-700 mb-2">توضیح چالش فرآیند یا ایده مورد نظر</label>
+                    <div class="flex gap-2 flex-col sm:flex-row">
+                        <div class="relative flex-1">
+                            <input type="text" id="ai-challenge-input" placeholder="مثال: تشخیص قطعات خراب در تولید ورق‌های فولادی..." class="w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-olive-700 text-sm">
+                            <button onclick="triggerImageUpload()" class="absolute left-2 top-2 p-1.5 rounded-lg text-gray-400 hover:text-olive-700 hover:bg-olive-50 transition" title="آپلود تصویر چالش، دیاگرام یا مستندات (تحلیل چندرسانه‌ای)">
+                                <span class="text-lg">📷</span>
+                            </button>
+                            <input type="file" id="challenge-image-file" class="hidden" accept="image/*" onchange="handleChallengeImageUpload(event)">
+                        </div>
+                        <button onclick="generateCustomAIProposal()" id="generate-btn" class="bg-olive-700 hover:bg-olive-800 text-white font-bold px-6 py-3 rounded-xl transition-all duration-300 text-sm shrink-0 flex items-center gap-2 text-center justify-center">
+                            <span>طراحی راهکار</span>
+                            <span class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full hidden" id="btn-spinner"></span>
+                        </button>
+                    </div>
+                    <!-- Google Search Grounding Toggle -->
+                    <div class="flex items-center gap-2 mt-3 justify-start">
+                        <input type="checkbox" id="use-search-grounding" class="w-4 h-4 text-olive-700 border-gray-300 rounded focus:ring-olive-600 cursor-pointer">
+                        <label for="use-search-grounding" class="text-xs font-bold text-gray-600 flex items-center gap-1 cursor-pointer">
+                            🌐 فعال‌سازی تحلیل زنده هوش تجاری و برآورد بازار روز (Google Search Grounding)
+                        </label>
+                    </div>
+                    <!-- Image Preview Area -->
+                    <div id="image-upload-preview-container" class="hidden mt-2 p-2 bg-olive-50/50 border border-dashed border-olive-200 rounded-xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <img id="image-upload-preview-img" src="" class="w-10 h-10 object-cover rounded-lg border border-gray-200">
+                            <div>
+                                <p class="text-xs font-bold text-olive-950">تصویر پیوست بارگذاری شد</p>
+                                <p class="text-[10px] text-gray-500" id="image-upload-status">در حال آماده‌سازی...</p>
+                            </div>
+                        </div>
+                        <button onclick="removeUploadedImage()" class="text-xs text-red-600 hover:text-red-800 font-bold px-2 py-1">حذف ❌</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Suggestions -->
+            <div class="flex flex-wrap items-center gap-2 mb-8 justify-center">
+                <span class="text-xs text-gray-500 font-bold">نمونه‌های پیشنهادی برای آزمودن:</span>
+                <button onclick="applyAIPreset('تولیدی و کارخانجات صنعتی', 'کاهش خطای بررسی دستی ضایعات ورق‌های فلزی با بینایی ماشین')" class="px-3 py-1 bg-olive-100 hover:bg-olive-200 text-olive-800 text-xs rounded-lg transition">کیفیت‌سنجی تولید</button>
+                <button onclick="applyAIPreset('خرده‌فروشی و ایکامرس', 'تولید اتوماتیک کپشن‌های تبلیغاتی و پاسخ به نظرات منفی خریداران')" class="px-3 py-1 bg-olive-100 hover:bg-olive-200 text-olive-800 text-xs rounded-lg transition">مدیریت مشتریان ایکامرس</button>
+                <button onclick="applyAIPreset('بازارهای مالی و بورس', 'تحلیل و بررسی اتوماتیک اسناد حقوقی و تطابق فاکتورهای حسابداری برای کشف خطا')" class="px-3 py-1 bg-olive-100 hover:bg-olive-200 text-olive-800 text-xs rounded-lg transition">حسابداری و تطابق اسناد</button>
+            </div>
+
+            <!-- Proposal Live Output Box -->
+            <div id="ai-proposal-output-container" class="hidden p-6 md:p-8 bg-white rounded-3xl border border-olive-100 shadow-inner fade-in">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-gray-100 pb-5">
+                    <div class="flex items-center gap-2 text-olive-700">
+                        <span class="text-xl">✨</span>
+                        <h4 class="font-bold text-gray-900 text-base">پروپوزال فنی چندرسانه‌ای iMac3</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <!-- AI Boardroom Button -->
+                        <button onclick="initiateBoardroomSimulation()" id="boardroom-btn" class="text-xs text-white bg-slate-900 hover:bg-black px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                            <span>👥 شبیه‌سازی جلسه دفاع (AI Boardroom)</span>
+                            <span class="animate-spin h-3.5 w-3.5 border-2 border-white border-t-transparent rounded-full hidden" id="boardroom-spinner"></span>
+                        </button>
+                        <button onclick="estimateProjectResources()" id="resource-estimator-btn" class="text-xs text-white bg-olive-800 hover:bg-olive-950 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                            <span>📊 برآورد هوشمند بودجه و تیم</span>
+                            <span class="animate-spin h-3.5 w-3.5 border-2 border-white border-t-transparent rounded-full hidden" id="resource-spinner"></span>
+                        </button>
+                        <button onclick="generateProposalSpeech()" id="tts-btn" class="text-xs text-olive-800 bg-olive-100 hover:bg-olive-200 border border-olive-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                            <span id="tts-icon">🗣️</span>
+                            <span id="tts-text">خوانش صوتی خلاصه</span>
+                        </button>
+                        <button onclick="generateArchitectVisual()" id="visual-btn" class="text-xs text-olive-800 bg-cream-200 hover:bg-cream-100 border border-olive-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                            <span id="visual-icon">🎨</span>
+                            <span id="visual-text">طرح مفهومی سیستم (AI)</span>
+                        </button>
+                        <button onclick="copyGeneratedProposal()" class="text-xs text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                            <span>📋 کپی متن پروپوزال</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Audio Player and Waveform visualizer -->
+                <div id="audio-player-container" class="hidden mb-6 p-4 bg-olive-50 rounded-2xl border border-olive-200 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleAudioPlay()" id="player-play-btn" class="w-10 h-10 rounded-full bg-olive-700 text-white flex items-center justify-center font-bold shadow-md hover:bg-olive-800 transition">
+                            ⏸️
+                        </button>
+                        <div>
+                            <p class="text-xs font-bold text-olive-950">در حال خوانش صوتی خلاصه پروپوزال</p>
+                            <p class="text-[10px] text-gray-500">موتور شبیه‌سازی صوتی هوش مصنوعی Gemini</p>
+                        </div>
+                    </div>
+                    <div class="flex items-end gap-1 h-6">
+                        <div class="w-1 bg-olive-700 wave-bar" style="animation-delay: 0.1s"></div>
+                        <div class="w-1 bg-olive-700 wave-bar" style="animation-delay: 0.3s"></div>
+                        <div class="w-1 bg-olive-700 wave-bar" style="animation-delay: 0.5s"></div>
+                        <div class="w-1 bg-olive-700 wave-bar" style="animation-delay: 0.2s"></div>
+                        <div class="w-1 bg-olive-700 wave-bar" style="animation-delay: 0.4s"></div>
+                    </div>
+                </div>
+
+                <!-- Boardroom Simulator Panel -->
+                <div id="boardroom-container" class="hidden mb-6 p-6 bg-gradient-to-br from-slate-900 to-slate-950 text-white rounded-3xl border border-slate-800 shadow-2xl fade-in">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">👥</span>
+                            <div>
+                                <h5 class="text-sm font-black tracking-wide">میزگرد هوشمند هیئت مدیره iMac3 (AI Boardroom)</h5>
+                                <p class="text-[10px] text-slate-400">تحلیل، نقد و دفاع چندجانبه از معماری پروژه شما</p>
+                            </div>
+                        </div>
+                        <button onclick="document.getElementById('boardroom-container').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+                    </div>
+
+                    <!-- Virtual Table Visualization -->
+                    <div class="grid grid-cols-3 gap-4 mb-8 text-center max-w-2xl mx-auto">
+                        <!-- CTO -->
+                        <div id="boardroom-member-cto" class="boardroom-avatar p-4 rounded-2xl bg-slate-800/50 border border-slate-700">
+                            <div class="w-16 h-16 rounded-full bg-olive-700 mx-auto flex items-center justify-center text-2xl shadow-lg border-2 border-slate-600 mb-2">⚙️</div>
+                            <h6 class="text-xs font-black">آرش آریا</h6>
+                            <p class="text-[9px] text-slate-400">مدیر ارشد فناوری (CTO)</p>
+                        </div>
+                        <!-- CEO -->
+                        <div id="boardroom-member-ceo" class="boardroom-avatar p-4 rounded-2xl bg-slate-800/50 border border-slate-700">
+                            <div class="w-16 h-16 rounded-full bg-blue-700 mx-auto flex items-center justify-center text-2xl shadow-lg border-2 border-slate-600 mb-2">👔</div>
+                            <h6 class="text-xs font-black">دکتر کیان راد</h6>
+                            <p class="text-[9px] text-slate-400">مدیر عامل (CEO)</p>
+                        </div>
+                        <!-- CFO -->
+                        <div id="boardroom-member-cfo" class="boardroom-avatar p-4 rounded-2xl bg-slate-800/50 border border-slate-700">
+                            <div class="w-16 h-16 rounded-full bg-amber-700 mx-auto flex items-center justify-center text-2xl shadow-lg border-2 border-slate-600 mb-2">💵</div>
+                            <h6 class="text-xs font-black">بهار ستوده</h6>
+                            <p class="text-[9px] text-slate-400">مدیر ارشد مالی (CFO)</p>
+                        </div>
+                    </div>
+
+                    <!-- Debate Chat Stream -->
+                    <div id="boardroom-debate-stream" class="space-y-4 max-h-[300px] overflow-y-auto mb-6 p-4 bg-slate-950/70 rounded-2xl border border-slate-900 custom-scrollbar">
+                        <!-- Streamed dialogue here -->
+                    </div>
+
+                    <!-- Refine Steering Control -->
+                    <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex gap-2">
+                        <input type="text" id="boardroom-steer-input" placeholder="✍️ جهت دهی به بحث (مثال: مدیر مالی را راضی کن تا پروژه سریع‌تر تصویب شود)" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-olive-700">
+                        <button onclick="steerBoardroomDebate()" id="boardroom-steer-btn" class="bg-olive-700 hover:bg-olive-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition shrink-0">ارسال دستور 📣</button>
+                    </div>
+                </div>
+
+                <!-- Concept Image Visual Container -->
+                <div id="concept-visual-container" class="hidden mb-6 p-1 bg-slate-50 border border-gray-200 rounded-2xl overflow-hidden shadow-md max-w-2xl mx-auto">
+                    <div class="relative min-h-[300px] flex items-center justify-center bg-gray-900 rounded-xl overflow-hidden">
+                        <img id="concept-visual-img" class="w-full h-auto object-cover max-h-[450px]" src="" alt="طرح مفهومی تولید شده">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white text-right">
+                            <p class="text-xs font-bold">طرح مفهومی سیستم تولید شده با مدل Imagen 4.0</p>
+                            <p class="text-[10px] text-gray-300">طراحی اختصاصی زیتونی، نقره‌ای، مدرن</p>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white border-t border-gray-100 flex gap-2">
+                        <input type="text" id="visual-refine-input" placeholder="✍️ تمایل دارید چه تغییری در این تصویر ایجاد شود؟ (مثلاً: تم سرمه‌ای کن)" class="w-full px-3 py-2 bg-slate-50 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-olive-700">
+                        <button onclick="refineConceptVisual()" id="visual-refine-btn" class="bg-olive-700 hover:bg-olive-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition shrink-0">اعمال تغییر 🔄</button>
+                    </div>
+                </div>
+
+                <!-- Structured Resource Estimate Output Box -->
+                <div id="resource-estimate-container" class="hidden mb-6 p-6 bg-gradient-to-br from-olive-50 to-white rounded-3xl border border-olive-200 shadow-md fade-in">
+                    <h5 class="text-sm font-black text-olive-900 mb-4 flex items-center gap-2">
+                        <span>📊</span> برآورد مهندسی منابع و سرمایه‌گذاری پروژه (تولید شده با هوش مصنوعی ساختاریافته)
+                    </h5>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-4 rounded-2xl border border-olive-100 shadow-sm">
+                            <h6 class="text-xs font-bold text-gray-800 mb-3 border-r-2 border-olive-600 pr-2">تیم تخصصی پیشنهادی (افراد/ساعت)</h6>
+                            <div class="space-y-2" id="resource-team-list"></div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-2xl border border-olive-100 shadow-sm flex items-center justify-between">
+                                <div>
+                                    <p class="text-[10px] text-gray-500 font-bold">مدت زمان حدودی پیاده‌سازی</p>
+                                    <h6 class="text-lg font-black text-olive-950" id="resource-duration">--</h6>
+                                </div>
+                                <div class="text-2xl bg-olive-100 p-2.5 rounded-xl">📅</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-olive-100 shadow-sm flex items-center justify-between">
+                                <div>
+                                    <p class="text-[10px] text-gray-500 font-bold">برآورد کل بودجه پروژه (تخمینی)</p>
+                                    <h6 class="text-lg font-black text-olive-800" id="resource-cost">--</h6>
+                                </div>
+                                <div class="text-2xl bg-green-100 p-2.5 rounded-xl">💰</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-white p-4 rounded-2xl border border-olive-100 shadow-sm">
+                        <h6 class="text-xs font-bold text-gray-800 mb-3 border-r-2 border-olive-600 pr-2">نقشه زمان‌بندی فازها و خروجی‌های فنی</h6>
+                        <div class="grid sm:grid-cols-3 gap-3" id="resource-phases-list"></div>
+                    </div>
+                </div>
+                
+                <div id="ai-proposal-output" class="text-gray-700 text-sm leading-8 text-justify space-y-4"></div>
+                <div class="mt-6 flex justify-end">
+                    <a href="#contact" onclick="setContactSubjectFromAI()" class="px-5 py-2.5 bg-olive-700 hover:bg-olive-800 text-white rounded-xl text-xs font-bold shadow-md transition">انتخاب این راهکار و ثبت جلسه دمو</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Impact Dashboard -->
+    <section id="impact" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-sm font-bold text-olive-700 tracking-wider uppercase">سنجش و ارزیابی</span>
+            <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4 text-gray-900">داشبورد تحلیل عملکرد پروژه‌ها</h2>
+            <p class="text-gray-600">میزان بهبود بهره‌وری در بخش‌های عملیاتی به همراه سهم پیاده‌سازی تکنولوژی‌ها در پروژه‌های گذشته.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-[2rem] shadow-lg shadow-gray-100/80 border border-gray-100/80 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-1">بهبود راندمان کاری سازمان‌ها</h3>
+                    <p class="text-xs text-gray-500 mb-6">درصد مقایسه رشد بهره‌وری پس از اتمام فاز استقرار سیستم‌های یکپارچه iMac3</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="efficiencyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="bg-white p-6 rounded-[2rem] shadow-lg shadow-gray-100/80 border border-gray-100/80 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1">تکنولوژی‌های کلیدی پیاده‌سازی شده</h3>
+                        <p class="text-xs text-gray-500 mb-4">سهم استفاده از فریم‌ورک‌های تخصصی در پروژه‌ها</p>
+                    </div>
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="techPieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-olive-800 to-olive-900 text-white p-6 rounded-[2rem] shadow-xl shadow-olive-900/10 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-olive-200">کاهش هزینه‌های عملیاتی مشتریان</p>
+                        <h4 class="text-4xl font-black mt-2">٪۴۲.۵</h4>
+                        <p class="text-[11px] text-olive-200/80 mt-1">میانگین ثبت شده در سال اول بهره‌برداری</p>
+                    </div>
+                    <div class="text-5xl opacity-40 bg-white/10 p-4 rounded-2xl">📉</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Roadmap -->
+    <section id="roadmap" class="py-24 px-6 bg-olive-50/20 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <span class="text-sm font-bold text-olive-700 tracking-wider uppercase">مراحل اجرایی فرآیند</span>
+                <h2 class="text-3xl font-black mt-2 mb-4 text-gray-900">مسیر پیش‌روی پروژه و تعاملات مالی و فنی</h2>
+                <p class="text-gray-600">برنامه‌ریزی دقیق، شفاف و گام‌به‌گام از لحظه عقد تفاهم‌نامه تا تحویل نهایی محصول.</p>
+            </div>
+
+            <div class="relative border-r-2 border-olive-200 pr-8 mr-4 md:mr-10 space-y-12">
+                <div class="relative fade-in">
+                    <div class="absolute -right-[43px] top-1.5 w-6 h-6 bg-white rounded-full border-4 border-olive-700 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-olive-700 rounded-full"></div>
+                    </div>
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <h4 class="text-xl font-bold text-olive-800">فاز اول: تحلیل نیازمندی‌ها و معماری داده</h4>
+                            <span class="px-3 py-1 bg-olive-100 text-olive-800 text-xs font-bold rounded-lg">ماه اول</span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-7">
+                            بررسی وضعیت دقیق داده‌های اولیه سازمان، تمیزکاری و برچسب‌گذاری مجموعه داده‌ها (Datasets) و طراحی اولیه معماری شبکه‌های عصبی متناسب با اهداف سازمان.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative fade-in">
+                    <div class="absolute -right-[43px] top-1.5 w-6 h-6 bg-white rounded-full border-4 border-olive-500 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-olive-500 rounded-full"></div>
+                    </div>
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <h4 class="text-xl font-bold text-olive-700">فاز دوم: آموزش, بهینه‌سازی و کالیبراسیون مدل</h4>
+                            <span class="px-3 py-1 bg-olive-100 text-olive-800 text-xs font-bold rounded-lg">ماه دوم الی چهارم</span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-7">
+                            آموزش ترنسفورمرها و مدل‌های هوش مصنوعی بر روی زیرساخت پردازشی ابری iMac3، ارزیابی متریک‌های کارآمدی (Accuracy, F1-Score) و اجرای مراحل تست یکپارچگی سیستم.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative fade-in">
+                    <div class="absolute -right-[43px] top-1.5 w-6 h-6 bg-white rounded-full border-4 border-gray-300 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-gray-300 rounded-full"></div>
+                    </div>
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <h4 class="text-xl font-bold text-gray-500">فاز سوم: استقرار، آموزش پرسنل و پشتیبانی فنی</h4>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-500 text-xs font-bold rounded-lg">ماه پنجم به بعد</span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-7">
+                            قرارگیری مدل در محیط عملیاتی ابری یا درون‌سازمانی (On-premise)، اتصال APIها به پرتال سازمان، برگزاری کارگاه‌های آموزشی برای کارشناسان فنی و پشتیبانی ۲۴/۷ مداوم.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Interactive Contact Form -->
+    <section id="contact" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto bg-sage-50/50 p-8 md:p-12 rounded-[2.5rem] border border-sage-100">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <h3 class="text-2xl md:text-3xl font-black text-gray-900">شروع یک همکاری پایدار و خلاقانه</h3>
+                <p class="text-sm text-gray-600 mt-2">فرم زیر را جهت اعلام آمادگی و هماهنگی برای برگزاری جلسه ارزیابی فنی رایگان تکمیل نمایید.</p>
+            </div>
+            
+            <form id="proposal-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">نام و نام خانوادگی نماینده سازمان</label>
+                        <input type="text" id="form-name" required class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive-700 text-sm" placeholder="مثال: علیرضا محمدی">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">نام کامل سازمان / شرکت</label>
+                        <input type="text" id="form-company" required class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive-700 text-sm" placeholder="مثال: شرکت تجارت الکترونیک پارس">
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">شماره تماس مستقیم</label>
+                        <input type="tel" id="form-phone" required class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive-700 text-sm text-left" dir="ltr" placeholder="09123456789">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-2">سرویس مورد نظر</label>
+                        <select id="form-service" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive-700 text-sm">
+                            <option value="nlp">پردازش متن و زبان طبیعی (NLP)</option>
+                            <option value="vision">بینایی ماشین و تحلیل تصویر</option>
+                            <option value="analytics">تحلیل پیش‌بین و مدل‌سازی آماری</option>
+                            <option value="automation">اتوماسیون فرآیندهای کسب‌وکار (RPA)</option>
+                            <option value="custom">راهکار سفارشی هوشمند (تولید شده با AI)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-2">توضیح مختصر چالش یا نیازمندی سازمان</label>
+                    <textarea id="form-message" rows="4" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive-700 text-sm" placeholder="چالش اصلی سازمان خود را بنویسید..."></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="w-full md:w-auto px-10 py-4 bg-olive-700 text-white font-bold rounded-xl hover:bg-olive-800 transition-all shadow-lg shadow-olive-700/25">ارسال درخواست ارزیابی فنی</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FLOATING AI ASSISTANT WIDGET (iMac3 Co-Pilot) -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50">
+        <button onclick="toggleAiChat()" class="relative group bg-olive-700 hover:bg-olive-800 text-white rounded-full p-4 shadow-2xl flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95">
+            <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-green-500 border border-white"></span>
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+            <span class="absolute right-16 bg-olive-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition duration-300 whitespace-nowrap hidden md:block">مشاوره هوشمند با دستیار iMac3</span>
+        </button>
+
+        <!-- Expanded Chat Box -->
+        <div id="ai-chat-box" class="absolute bottom-20 right-0 w-[350px] md:w-[420px] max-w-[calc(100vw-2rem)] h-[500px] bg-white rounded-3xl shadow-2xl border border-gray-100/80 flex flex-col justify-between overflow-hidden hidden transition-all duration-300">
+            <!-- Header -->
+            <div class="bg-gradient-to-l from-olive-800 to-olive-700 p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center font-black">iM</div>
+                    <div>
+                        <h4 class="text-sm font-black">دستیار صوتی و متنی iMac3</h4>
+                        <p class="text-[10px] text-olive-100">پاسخگویی بر بستر مدل‌های چندرسانه‌ای</p>
+                    </div>
+                </div>
+                <button onclick="toggleAiChat()" class="text-olive-100 hover:text-white transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-slate-50/50">
+                <div class="flex items-start gap-2.5 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full bg-olive-100 text-olive-800 text-xs font-bold flex items-center justify-center shrink-0">🤖</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tr-none shadow-sm border border-gray-100 relative group/msg">
+                        <p class="text-xs text-gray-800 leading-6">سلام! من دستیار چندرسانه‌ای iMac3 هستم. چطور می‌توانم شما را راهنمایی کنم؟ برای مشاوره صوتی زنده با گمنی روی دکمه میکروفون بزنید!</p>
+                        <button onclick="playInlineSpeech(this, 'سلام من دستیار چندرسانه ای شرکت آی مک تری هستم. چطور میتوانم شما را راهنمایی کنم؟')" class="absolute left-2 bottom-1 opacity-0 group-hover/msg:opacity-100 transition text-[11px] hover:scale-110 text-olive-700" title="شنیدن صوتی">🔊</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions Panel inside Chat -->
+            <div class="px-4 py-2 bg-white border-t border-gray-100 flex gap-2 overflow-x-auto shrink-0 custom-scrollbar whitespace-nowrap">
+                <button onclick="sendSuggestedMessage('iM iMac3 چه خدماتی ارائه می‌دهد؟')" class="text-[11px] bg-olive-50 hover:bg-olive-100 text-olive-800 border border-olive-200 px-2.5 py-1 rounded-full transition">خدمات چیست؟</button>
+                <button onclick="sendSuggestedMessage('مراحل پیاده سازی پروژه ها در شرکت چقدر زمان میبرد؟')" class="text-[11px] bg-olive-50 hover:bg-olive-100 text-olive-800 border border-olive-200 px-2.5 py-1 rounded-full transition">زمان‌بندی پروژه‌ها</button>
+                <button onclick="sendSuggestedMessage('آیا سیستم‌های شما بر روی سرور داخلی اجرا می‌شوند؟')" class="text-[11px] bg-olive-50 hover:bg-olive-100 text-olive-800 border border-olive-200 px-2.5 py-1 rounded-full transition">زیرساخت سرورها</button>
+            </div>
+
+            <!-- Form Input Area -->
+            <div class="p-4 bg-white border-t border-gray-100">
+                <div class="flex gap-2 items-center">
+                    <!-- Live Voice Recording Button -->
+                    <button id="live-mic-btn" onclick="toggleGeminiLiveSession()" class="bg-red-100 hover:bg-red-200 text-red-700 w-12 h-12 rounded-xl flex items-center justify-center transition shadow shrink-0" title="مشاوره صوتی زنده (Gemini Live API)">
+                        <span id="live-mic-icon" class="text-lg">🎙️</span>
+                    </button>
+                    <input type="text" id="chat-user-input" onkeypress="handleChatKeyPress(event)" placeholder="سوال خود را بنویسید..." class="w-full px-4 py-3 bg-slate-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-olive-700 text-xs">
+                    <button onclick="sendUserMessage()" class="bg-olive-700 hover:bg-olive-800 text-white px-4 py-3 rounded-xl transition flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                    </button>
+                </div>
+                <p id="live-audio-status" class="hidden text-[10px] text-red-600 font-bold mt-2 text-center animate-pulse">🎙️ در حال گفتگوی صوتی زنده و مستقیم با سیستم گویا...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white p-8 rounded-3xl max-w-md w-full shadow-2xl border border-gray-100 transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 bg-green-100 text-green-700 text-3xl rounded-full flex items-center justify-center mx-auto mb-4">✓</div>
+            <h4 class="text-xl font-bold text-gray-900 text-center mb-2" id="modal-title">درخواست با موفقیت ثبت شد</h4>
+            <p class="text-sm text-gray-600 text-center leading-relaxed mb-6" id="modal-desc"></p>
+            <button onclick="closeModal()" class="w-full py-3 bg-olive-700 text-white font-bold rounded-xl hover:bg-olive-800 transition-all">متوجه شدم</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white py-16 px-6 text-center border-t border-gray-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="w-12 h-12 rounded-xl bg-olive-700 flex items-center justify-center text-white font-black text-lg mx-auto mb-4 shadow-lg shadow-olive-700/10">iM</div>
+            <h3 class="text-2xl font-black mb-4">شرکت فناوری‌های پیشرفته هوش مصنوعی iMac3</h3>
+            <p class="text-gray-400 text-sm mb-8 max-w-md mx-auto leading-7">ارائه‌دهنده راهکارهای نوین هوش مصنوعی سازمانی و بهینه‌سازی جریان‌های تولید به کمک پردازش عمیق داده‌ها.</p>
+            <div class="flex justify-center gap-6 text-2xl mb-10 font-sans">
+                <a href="#" class="p-3 bg-gray-900 rounded-full hover:bg-olive-800 text-white transition-all">📧</a>
+                <a href="#" class="p-3 bg-gray-900 rounded-full hover:bg-olive-800 text-white transition-all">📱</a>
+                <a href="#" class="p-3 bg-gray-900 rounded-full hover:bg-olive-800 text-white transition-all">📍</a>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-xs text-gray-500">
+                &copy; ۲۰۲۶ شرکت هوش مصنوعی iMac3. تمامی حقوق مادی و معنوی محفوظ است.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const servicesData = [
+            { 
+                id: 1, 
+                title: "پردازش زبان طبیعی (NLP)", 
+                icon: "📄", 
+                desc: "تحلیل هوشمند مفاهیم و موجودیت‌ها در اسناد بزرگ سازمانی و حقوقی، برچسب‌گذاری اتوماتیک، تحلیل عواطف مشتریان در بخش نظرات و توسعه دستیارهای مجازی هوشمند پاسخگو با تسلط ۱۰۰٪ به گویش و دستور زبان فارسی.",
+                metrics: [
+                    "دقت درک عبارات تخصصی: ۹۴.۸٪",
+                    "میانگین زمان پاسخگویی به هر سند: کمتر از ۸۰ میلی‌ثانیه",
+                    "پشتیبانی کامل از بیش از ۱۵ صنعت مختلف"
+                ]
+            },
+            { 
+                id: 2, 
+                title: "بینایی ماشین صنعتی", 
+                icon: "👁️", 
+                desc: "سیستم‌های کنترل کیفیت تصویر-پایه در لحظه بر روی خط تولید کارخانجات، تشخیص اتوماتیک قطعات معیوب، پایش ایمنی محیط کار کارکنان، و پردازش پیشرفته پلاک‌خوانی و دوربین‌های نظارتی ترافیکی.",
+                metrics: [
+                    "دقت شناسایی الگوهای عیب ساختاری: ۹۹.۲٪",
+                    "فرکانس تحلیل فریم‌ها: ۶۰ فریم بر ثانیه",
+                    "قابلیت استقرار بر روی پردازنده‌های Embedded و لبه (Edge)"
+                ]
+            },
+            { 
+                id: 3, 
+                title: "تحلیل پیش‌بین مالی و تجاری", 
+                icon: "📊", 
+                desc: "پیش‌بینی نوسانات مالی بازارهای هدف با استفاده از الگوریتم‌های یادگیری عمیق مبتنی بر مدل‌های زمانی (LSTM & GRU)، بهینه‌سازی دقیق زنجیره تأمین انبار و پیشنهاد بهینه‌ترین کانال‌های اختصاص بودجه.",
+                metrics: [
+                    "دقت پیش‌بینی روندهای فروش ماهانه: ٪۸۹.۵",
+                    "کاهش خواب سرمایه در انبارها: میانگین ٪۲۵",
+                    "زمان تولید سناریوهای مدیریت ریسک: ۲ دقیقه"
+                ]
+            },
+            { 
+                id: 4, 
+                title: "اتوماسیون فرآیندهای رباتیک", 
+                icon: "🤖", 
+                desc: "طراحی و توسعه ربات‌های نرم‌افزاری کاملاً خودکار جهت انجام امور روتین و طولانی سازمانی نظیر استخراج فاکتورها، انطباق اسناد حسابداری، ورود داده در سیستم‌های ERP و حذف خطای انسانی.",
+                metrics: [
+                    "میزان حذف خطای انسانی: ۱۰۰٪",
+                    "بهبود سرعت گردش کار اداری: تا ۵ برابر سریع‌تر",
+                    "حفظ ردپای حسابرسی ایمن و مستند"
+                ]
+            }
+        ];
+
+        let currentAudio = null;
+        let uploadedImageBase64 = null;
+        let uploadedImageMimeType = null;
+        let lastConceptPrompt = ""; 
+
+        // Live API Global Promises & Contexts
+        let liveSessionActive = false;
+        let liveSessionPromise = null;
+        let liveInputAudioContext = null;
+        let liveOutputAudioContext = null;
+        let liveMicrophoneStream = null;
+        let liveRecorderNode = null;
+        let liveAudioSources = new Set();
+        let liveNextStartTime = 0;
+
+        function triggerImageUpload() {
+            document.getElementById('challenge-image-file').click();
+        }
+
+        function handleChallengeImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedImageBase64 = e.target.result.split(',')[1];
+                uploadedImageMimeType = file.type;
+
+                document.getElementById('image-upload-preview-img').src = e.target.result;
+                document.getElementById('image-upload-preview-container').classList.remove('hidden');
+                document.getElementById('image-upload-status').innerText = "آماده ارسال به هوش مصنوعی برای استخراج اتوماتیک چالش و متدولوژی...";
+                
+                analyzeUploadedImageContent();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeUploadedImage() {
+            uploadedImageBase64 = null;
+            uploadedImageMimeType = null;
+            document.getElementById('challenge-image-file').value = "";
+            document.getElementById('image-upload-preview-container').classList.add('hidden');
+        }
+
+        async function analyzeUploadedImageContent() {
+            if (!uploadedImageBase64) return;
+            
+            const statusText = document.getElementById('image-upload-status');
+            statusText.innerHTML = `<span class="animate-pulse text-olive-800">🕵️ در حال تحلیل هوشمند تصویر توسط مدل چندرسانه‌ای...</span>`;
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${storedKey}`;
+
+            const prompt = "این عکس مربوط به محیط کار صنعتی، خط تولید، مستندات مالی یا فلوچارت سیستم است. بر این اساس چالش یا فرآیندی که در عکس مشاهده می‌کنی را با جزئیات کامل و فنی در یک خط کوتاه به زبان فارسی توصیف کن تا بتوانیم برای آن یک راهکار هوش مصنوعی بنویسیم.";
+            
+            const payload = {
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            { text: prompt },
+                            {
+                                inlineData: {
+                                    mimeType: uploadedImageMimeType,
+                                    data: uploadedImageBase64
+                                }
+                            }
+                        ]
+                    }
+                ]
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const detectedText = result.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    if (detectedText) {
+                        document.getElementById('ai-challenge-input').value = detectedText.trim();
+                        statusText.innerHTML = `✅ چالش با موفقیت تحلیل و جایگذاری شد.`;
+                    }
+                } else {
+                    statusText.innerText = "❌ خطا در بارگذاری متادیتا.";
+                }
+            } catch (e) {
+                console.error(e);
+                statusText.innerText = "❌ امکان ارتباط با سرورهای پردازش وجود نداشت.";
+            }
+        }
+
+        // Render Services List
+        const grid = document.getElementById('services-grid');
+        const detailBox = document.getElementById('service-detail');
+        const dTitle = document.getElementById('detail-title');
+        const dDesc = document.getElementById('detail-desc');
+        const dIcon = document.getElementById('detail-icon');
+        const dMetrics = document.getElementById('detail-metrics');
+
+        servicesData.forEach(s => {
+            const card = document.createElement('div');
+            card.className = "p-6 bg-white rounded-2xl cursor-pointer hover:shadow-lg hover:shadow-olive-900/5 transition-all duration-300 border border-gray-100 hover:border-olive-200/60 text-center flex flex-col items-center justify-center space-y-3";
+            card.innerHTML = `
+                <div class="text-4xl mb-1">${s.icon}</div>
+                <h4 class="font-bold text-gray-900">${s.title}</h4>
+                <p class="text-xs text-gray-500">برای جزئیات فنی بیشتر کلیک کنید</p>
+            `;
+            card.onclick = () => {
+                dTitle.innerText = s.title;
+                dDesc.innerText = s.desc;
+                dIcon.innerText = s.icon;
+                
+                dMetrics.innerHTML = '';
+                s.metrics.forEach(metric => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-center space-x-reverse space-x-2 text-sm";
+                    li.innerHTML = `<span class="text-olive-700">✦</span> <span>${metric}</span>`;
+                    dMetrics.appendChild(li);
+                });
+
+                detailBox.classList.remove('hidden');
+                detailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+            grid.appendChild(card);
+        });
+
+        function toggleApiSettings() {
+            const panel = document.getElementById('api-config-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('gemini-api-key').value.trim();
+            if (key) {
+                localStorage.setItem('imac3_gemini_api_key', key);
+                alertModal("کلید با موفقیت ذخیره شد", "کلید اختصاصی Gemini شما ذخیره شد و در تماس‌های آینده با هوش مصنوعی مورد استفاده قرار خواهد گرفت.");
+                document.getElementById('api-config-panel').classList.add('hidden');
+            } else {
+                localStorage.removeItem('imac3_gemini_api_key');
+                alertModal("حذف کلید", "کلید اختصاصی پاک شد؛ سیستم به صورت پیش‌فرض از سرویس بستر پلتفرم استفاده خواهد کرد.");
+            }
+        }
+
+        function applyAIPreset(industry, challenge) {
+            document.getElementById('ai-industry').value = industry;
+            document.getElementById('ai-challenge-input').value = challenge;
+        }
+
+        async function fetchGeminiLLM(prompt, systemInstruction, config = {}) {
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${storedKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                },
+                ...config
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 3; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        return result.candidates?.[0]?.content?.parts?.[0]?.text || "پاسخی از سمت سرور هوش مصنوعی دریافت نشد.";
+                    }
+                } catch (e) {
+                    console.warn(`Connection retry ${i+1}/3 failed.`, e);
+                }
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+            }
+            throw new Error("بروز خطا در ارتباط با سرورهای هوش مصنوعی گوگل.");
+        }
+
+        function convertMarkdownToHtml(markdown) {
+            if (!markdown) return "";
+            return markdown
+                .replace(/^### (.*$)/gim, '<h4 class="text-base font-black text-olive-800 mt-4 mb-2">$1</h4>')
+                .replace(/^## (.*$)/gim, '<h3 class="text-lg font-black text-olive-900 mt-5 mb-3 border-r-4 border-olive-600 pr-2">$1</h3>')
+                .replace(/^# (.*$)/gim, '<h2 class="text-xl font-black text-gray-900 mt-6 mb-4">$1</h2>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-gray-900">$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em class="italic text-gray-600">$1</em>')
+                .replace(/`([^`]+)`/g, '<code class="bg-gray-100 text-olive-800 px-1.5 py-0.5 rounded font-mono text-xs">$1</code>')
+                .replace(/^\s*-\s+(.*$)/gim, '<div class="flex items-start gap-2 mr-2 my-1"><span class="text-olive-700 font-bold">•</span><span class="text-gray-700">$1</span></div>')
+                .replace(/^\s*\d+\.\s+(.*$)/gim, '<div class="flex items-start gap-2 mr-2 my-1"><span class="text-olive-700 font-bold font-mono">1.</span><span class="text-gray-700">$1</span></div>')
+                .replace(/\n/g, '<br>');
+        }
+
+        // Generate Custom AI Proposal
+        async function generateCustomAIProposal() {
+            const industry = document.getElementById('ai-industry').value;
+            const challenge = document.getElementById('ai-challenge-input').value.trim();
+            const btn = document.getElementById('generate-btn');
+            const spinner = document.getElementById('btn-spinner');
+            const outputContainer = document.getElementById('ai-proposal-output-container');
+            const outputDiv = document.getElementById('ai-proposal-output');
+            const useSearch = document.getElementById('use-search-grounding').checked;
+
+            document.getElementById('audio-player-container').classList.add('hidden');
+            document.getElementById('concept-visual-container').classList.add('hidden');
+            document.getElementById('resource-estimate-container').classList.add('hidden');
+            document.getElementById('boardroom-container').classList.add('hidden');
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            if (!challenge) {
+                alertModal("فیلد خالی است", "لطفاً ابتدا چالش یا فرآیند مورد نظر خود را توصیف کنید.");
+                return;
+            }
+
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            outputContainer.classList.remove('hidden');
+            outputDiv.innerHTML = `<div class="flex items-center gap-3 text-sm text-gray-500 animate-pulse">
+                <span class="animate-spin h-5 w-5 border-2 border-olive-700 border-t-transparent rounded-full"></span>
+                <span>در حال تحلیل داده‌های صنعت و معماری مدل‌های یادگیری عمیق در ابزار iMac3...</span>
+            </div>`;
+
+            let contentsArray = [];
+            let systemInstruction = `شما به عنوان معمار ارشد راهکارهای هوش مصنوعی در شرکت iMac3 هستید. وظیفه شما تحلیل چالش‌های کسب‌وکارها و ارائه یک مینی‌پروپوزال فنی، ساختاریافته، بسیار حرفه‌ای، خلاقانه و ملموس به زبان فارسی است. 
+            خروجی باید بدون به کارگیری مقدمات طولانی مستقیماً به موضوع بپردازد و حتما شامل موارد زیر باشد:
+            ## ۱. متدولوژی و تحلیل مسئله
+            ## ۲. معماری فنی پیشنهادی (مدل‌ها و ابزارهای مورد استفاده نظیر شبکه‌های عصبی عمیق، مدل‌های پردازشی و فریم‌ورک‌های توسعه)
+            ## ۳. دستاوردها و شاخص‌های بهبود تخمینی (مثال: راندمان کاری، زمان اجرا و صرفه جویی مالی)
+            ## ۴. مراحل فازبندی استقرار راهکار
+            لحن صمیمی و در عین حال کاملا تخصصی، تجاری و مقتدرانه باشد.`;
+
+            const promptText = `صنعت: ${industry}\nچالش یا پروژه: ${challenge}\nیک پروپوزال متناسب با استانداردهای شرکت هوش مصنوعی iMac3 طراحی کنید.`;
+
+            if (uploadedImageBase64) {
+                contentsArray.push({
+                    role: "user",
+                    parts: [
+                        { text: promptText + "\nلطفاً پیوست تصویر ارسالی را نیز در تحلیل معماری و عیب‌یابی مدنظر قرار دهید." },
+                        { inlineData: { mimeType: uploadedImageMimeType, data: uploadedImageBase64 } }
+                    ]
+                });
+            } else {
+                contentsArray.push({
+                    role: "user",
+                    parts: [{ text: promptText }]
+                });
+            }
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${storedKey}`;
+            
+            const payload = {
+                contents: contentsArray,
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                }
+            };
+
+            if (useSearch) {
+                payload.tools = [{ "google_search": {} }];
+            }
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    const responseText = result.candidates?.[0]?.content?.parts?.[0]?.text || "پاسخی دریافت نشد.";
+                    
+                    let htmlContent = convertMarkdownToHtml(responseText);
+
+                    if (result.candidates?.[0]?.groundingMetadata?.groundingAttributions) {
+                        const attributions = result.candidates[0].groundingMetadata.groundingAttributions;
+                        let sourcesHtml = `
+                        <div class="mt-6 p-5 bg-olive-50/50 rounded-2xl border border-olive-200/60 text-xs">
+                            <p class="font-bold text-olive-950 mb-3 flex items-center gap-1">🌐 مراجع و سایت‌های استخراج شده زنده از بازار روز (Google Search Grounding):</p>
+                            <div class="flex flex-wrap gap-2">
+                        `;
+                        attributions.forEach(attr => {
+                            if (attr.web?.uri && attr.web?.title) {
+                                sourcesHtml += `<a href="${attr.web.uri}" target="_blank" class="px-3 py-1.5 bg-white hover:bg-olive-100 border border-gray-200 text-olive-800 font-bold rounded-lg transition inline-flex items-center gap-1 shadow-sm">${attr.web.title} 🔗</a>`;
+                            }
+                        });
+                        sourcesHtml += `</div></div>`;
+                        htmlContent += sourcesHtml;
+                    }
+
+                    outputDiv.innerHTML = htmlContent;
+                    outputContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    throw new Error("خطا در پاسخگویی سرور اصلی.");
+                }
+            } catch (error) {
+                outputDiv.innerHTML = `<div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs leading-6">
+                    بروز خطا در ارتباط با هوش مصنوعی. لطفاً اتصال اینترنت خود را مجدداً چک کنید.
+                </div>`;
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+            }
+        }
+
+        // Structured JSON Resource Estimator
+        async function estimateProjectResources() {
+            const proposalText = document.getElementById('ai-proposal-output').innerText;
+            if (!proposalText || proposalText.includes("در حال تحلیل")) {
+                alertModal("امکان برآورد وجود ندارد", "ابتدا اجازه دهید پروپوزال فنی توسط سیستم ساخته شود.");
+                return;
+            }
+
+            const btn = document.getElementById('resource-estimator-btn');
+            const spinner = document.getElementById('resource-spinner');
+            const container = document.getElementById('resource-estimate-container');
+
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${storedKey}`;
+
+            const systemInstruction = "شما تحلیلگر ارشد منابع پروژه‌ای در شرکت هوش مصنوعی iMac3 هستید. با تحلیل متدولوژی پروپوزال زیر، برآورد کاملاً دقیقی از ساختار تیم، زمان فازها و تخصیص بودجه کل به ریال/تومان تهیه نمایید و به صورت خروجی معتبر JSON تحویل دهید.";
+            
+            const prompt = `پروپوزال: ${proposalText}\nبر اساس این پروژه، مقادیر تخمینی سرمایه، زمان مایلستون‌ها و تیم را استخراج کرده و در قالب مشخص شده ارسال کن.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            costTomans: { type: "STRING" },
+                            durationWeeks: { type: "INTEGER" },
+                            team: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        role: { type: "STRING" },
+                                        count: { type: "INTEGER" }
+                                    },
+                                    required: ["role", "count"]
+                                }
+                            },
+                            phases: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        name: { type: "STRING" },
+                                        duration: { type: "STRING" },
+                                        deliverables: { type: "STRING" }
+                                    }
+                                }
+                            }
+                        },
+                        required: ["costTomans", "durationWeeks", "team", "phases"]
+                    }
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const rawJson = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const parsedData = JSON.parse(rawJson);
+
+                    document.getElementById('resource-cost').innerText = parsedData.costTomans;
+                    document.getElementById('resource-duration').innerText = parsedData.durationWeeks + " هفته";
+
+                    const teamList = document.getElementById('resource-team-list');
+                    teamList.innerHTML = '';
+                    parsedData.team.forEach(t => {
+                        const div = document.createElement('div');
+                        div.className = "flex items-center justify-between text-xs text-gray-700 py-1.5 border-b border-gray-50";
+                        div.innerHTML = `<span>👥 ${t.role}</span> <span class="font-bold text-olive-800">${t.count} نفر</span>`;
+                        teamList.appendChild(div);
+                    });
+
+                    const phasesList = document.getElementById('resource-phases-list');
+                    phasesList.innerHTML = '';
+                    parsedData.phases.forEach(p => {
+                        const div = document.createElement('div');
+                        div.className = "p-3 bg-olive-50/40 rounded-xl border border-olive-100 text-right";
+                        div.innerHTML = `
+                            <p class="text-xs font-black text-olive-900">${p.name}</p>
+                            <p class="text-[10px] text-gray-500 mt-1">⏳ زمان: ${p.duration}</p>
+                            <p class="text-[10px] text-gray-600 mt-0.5 leading-4">${p.deliverables}</p>
+                        `;
+                        phasesList.appendChild(div);
+                    });
+
+                    container.classList.remove('hidden');
+                    container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    throw new Error("امکان واکشی اطلاعات مهندسی و مالی وجود ندارد.");
+                }
+            } catch (err) {
+                console.error(err);
+                alertModal("عدم دریافت پاسخ معتبر ساختاریافته", err.message);
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+            }
+        }
+
+        // TTS Audio Setup
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16Data, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16Data.byteLength);
+            const view = new DataView(buffer);
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16Data.byteLength, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); 
+            view.setUint16(22, 1, true); 
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true); 
+            view.setUint16(34, 16, true); 
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16Data.byteLength, true);
+
+            const pcmSamples = new Int16Array(pcm16Data);
+            for (let i = 0; i < pcmSamples.length; i++) {
+                view.setInt16(44 + i * 2, pcmSamples[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        async function generateProposalSpeech() {
+            const proposalText = document.getElementById('ai-proposal-output').innerText;
+            if (!proposalText || proposalText.includes("در حال تحلیل")) {
+                alertModal("متن نامعتبر", "ابتدا اجازه دهید پروپوزال توسط موتور هوش مصنوعی تولید شود.");
+                return;
+            }
+
+            const ttsBtn = document.getElementById('tts-btn');
+            const ttsIcon = document.getElementById('tts-icon');
+            const ttsText = document.getElementById('tts-text');
+            const audioPlayerContainer = document.getElementById('audio-player-container');
+            const playBtn = document.getElementById('player-play-btn');
+
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+                audioPlayerContainer.classList.add('hidden');
+                ttsIcon.innerText = "🗣️";
+                ttsText.innerText = "خوانش صوتی خلاصه";
+                return;
+            }
+
+            ttsBtn.disabled = true;
+            ttsIcon.innerText = "⏳";
+            ttsText.innerText = "در حال تولید صدا...";
+
+            const speechSnippet = "خلاصه راهکار آی مک تری: " + proposalText.slice(0, 300) + " ... برای شروع همکاری، با ثبت درخواست با ما همگام شوید.";
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${storedKey}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: `بخوان به زبان فارسی با لحن آرام، شمرده و حرفه‌ای: ${speechSnippet}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Sulafat" }
+                        }
+                    }
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error("مدل صوتی پاسخگو نبود.");
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    let sampleRate = 24000;
+                    const match = mimeType.match(/rate=(\d+)/);
+                    if (match) {
+                        sampleRate = parseInt(match[1], 10);
+                    }
+
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const wavBlob = pcmToWav(pcmData, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+
+                    currentAudio = new Audio(audioUrl);
+                    audioPlayerContainer.classList.remove('hidden');
+                    playBtn.innerText = "⏸️";
+
+                    const waves = document.querySelectorAll('.wave-bar');
+                    waves.forEach(w => w.style.animationPlayState = 'running');
+
+                    currentAudio.onended = () => {
+                        audioPlayerContainer.classList.add('hidden');
+                        ttsIcon.innerText = "🗣️";
+                        ttsText.innerText = "خوانش صوتی خلاصه";
+                        waves.forEach(w => w.style.animationPlayState = 'paused');
+                        currentAudio = null;
+                    };
+
+                    currentAudio.play();
+                    ttsIcon.innerText = "⏸️";
+                    ttsText.innerText = "توقف خوانش";
+
+                } else {
+                    throw new Error("داده‌های صوتی معتبری بازگردانده نشد.");
+                }
+            } catch (err) {
+                console.error(err);
+                alertModal("خطا در تولید صوت", err.message || "امکان برقراری ارتباط با مدل صوتی وجود نداشت.");
+                ttsIcon.innerText = "🗣️";
+                ttsText.innerText = "خوانش صوتی خلاصه";
+            } finally {
+                ttsBtn.disabled = false;
+            }
+        }
+
+        async function playInlineSpeech(btnElement, text) {
+            const originalIcon = btnElement.innerText;
+            btnElement.innerText = "⏳";
+            btnElement.disabled = true;
+
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${storedKey}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: `بخوان به زبان فارسی: ${text}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Zephyr" }
+                        }
+                    }
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData) {
+                        let sampleRate = 24000;
+                        const match = mimeType.match(/rate=(\d+)/);
+                        if (match) {
+                            sampleRate = parseInt(match[1], 10);
+                        }
+
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const wavBlob = pcmToWav(pcmData, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+
+                        currentAudio = new Audio(audioUrl);
+                        btnElement.innerText = "⏸️";
+                        
+                        currentAudio.onended = () => {
+                            btnElement.innerText = originalIcon;
+                            btnElement.disabled = false;
+                            currentAudio = null;
+                        };
+
+                        currentAudio.play();
+                    } else {
+                        throw new Error();
+                    }
+                } else {
+                    throw new Error();
+                }
+            } catch (e) {
+                alertModal("خطا در سیستم گویا", "امکان خوانش صوتی زنده پیام وجود نداشت.");
+                btnElement.innerText = originalIcon;
+                btnElement.disabled = false;
+            }
+        }
+
+        function toggleAudioPlay() {
+            if (!currentAudio) return;
+            const playBtn = document.getElementById('player-play-btn');
+            const waves = document.querySelectorAll('.wave-bar');
+
+            if (currentAudio.paused) {
+                currentAudio.play();
+                playBtn.innerText = "⏸️";
+                waves.forEach(w => w.style.animationPlayState = 'running');
+            } else {
+                currentAudio.pause();
+                playBtn.innerText = "▶️";
+                waves.forEach(w => w.style.animationPlayState = 'paused');
+            }
+        }
+
+        // AI Architecture Visualizer
+        async function generateArchitectVisual() {
+            const industry = document.getElementById('ai-industry').value;
+            const challenge = document.getElementById('ai-challenge-input').value.trim();
+            const visualBtn = document.getElementById('visual-btn');
+            const visualIcon = document.getElementById('visual-icon');
+            const visualText = document.getElementById('visual-text');
+            const visualContainer = document.getElementById('concept-visual-container');
+            const visualImg = document.getElementById('concept-visual-img');
+
+            if (!challenge) {
+                alertModal("اطلاعات ناکافی", "لطفاً ابتدا یک پروپوزال فعال با وارد کردن چالش در فرم تولید کنید.");
+                return;
+            }
+
+            visualBtn.disabled = true;
+            visualIcon.innerText = "⏳";
+            visualText.innerText = "در حال تصویرسازی...";
+
+            lastConceptPrompt = `A premium 3D graphic design render representing a high-tech corporate AI system for ${industry} solving: ${challenge}. Elegant dark olive green, rich sage green, golden highlights, corporate dashboard, clean isometric architectural schematic diagram, premium glass reflections, sleek digital technology style, concept interface, studio lighting, highly detailed.`;
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${storedKey}`;
+
+            const payload = {
+                instances: [{ prompt: lastConceptPrompt }],
+                parameters: { sampleCount: 1 }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("تولید تصویر با شکست مواجه شد.");
+                }
+
+                const result = await response.json();
+                const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+
+                if (base64Data) {
+                    visualImg.src = `data:image/png;base64,${base64Data}`;
+                    visualContainer.classList.remove('hidden');
+                    visualContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    throw new Error("تصویری دریافت نشد.");
+                }
+
+            } catch (error) {
+                console.error(error);
+                alertModal("خطا در تولید طرح مفهومی", "امکان برقراری ارتباط با مدل تصویرساز وجود ندارد.");
+            } finally {
+                visualIcon.innerText = "🎨";
+                visualText.innerText = "طرح مفهومی سیستم (AI)";
+                visualBtn.disabled = false;
+            }
+        }
+
+        async function refineConceptVisual() {
+            const refinementText = document.getElementById('visual-refine-input').value.trim();
+            if (!refinementText) return;
+
+            const btn = document.getElementById('visual-refine-btn');
+            const visualImg = document.getElementById('concept-visual-img');
+
+            if (!lastConceptPrompt) {
+                alertModal("خطای مرجع", "طرح بصری اولیه شناسایی نشد.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "در حال اصلاح تصویر...";
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const llmApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${storedKey}`;
+            
+            const refinePromptLlm = `We have an existing image generation prompt: "${lastConceptPrompt}". The user wants to modify it like this: "${refinementText}". Generate a single highly detailed English image generation prompt combining both concepts. Do not output anything other than the new prompt.`;
+
+            try {
+                const llmResponse = await fetch(llmApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: refinePromptLlm }] }] })
+                });
+
+                if (llmResponse.ok) {
+                    const llmResult = await llmResponse.json();
+                    const newPrompt = llmResult.candidates?.[0]?.content?.parts?.[0]?.text || lastConceptPrompt;
+                    lastConceptPrompt = newPrompt.trim();
+
+                    const imagenApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${storedKey}`;
+                    const payload = {
+                        instances: [{ prompt: lastConceptPrompt }],
+                        parameters: { sampleCount: 1 }
+                    };
+
+                    const response = await fetch(imagenApiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+                        if (base64Data) {
+                            visualImg.src = `data:image/png;base64,${base64Data}`;
+                            document.getElementById('visual-refine-input').value = "";
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                alertModal("خطا در ویرایش مجدد طرح", "موتور پردازش نتوانست طرح را تصحیح کند.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "اعمال تغییر 🔄";
+            }
+        }
+
+        // ==========================================
+        // FEATURE A: AI Boardroom Debate Simulator (JSON Structured LLM Multi-Turn)
+        // ==========================================
+        async function initiateBoardroomSimulation(steerInstruction = "") {
+            const proposalText = document.getElementById('ai-proposal-output').innerText;
+            if (!proposalText || proposalText.includes("در حال تحلیل")) {
+                alertModal("سیستم آماده نیست", "لطفاً ابتدا یک پروپوزال معتبر تولید کنید.");
+                return;
+            }
+
+            const btn = document.getElementById('boardroom-btn');
+            const spinner = document.getElementById('boardroom-spinner');
+            const container = document.getElementById('boardroom-container');
+            const stream = document.getElementById('boardroom-debate-stream');
+
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            container.classList.remove('hidden');
+            
+            if (!steerInstruction) {
+                stream.innerHTML = `<div class="text-xs text-slate-400 animate-pulse">جلسه هیئت مدیره با حضور مدیران ارشد iMac3 در حال تشکیل است...</div>`;
+            }
+
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${storedKey}`;
+
+            const systemInstruction = `شما یک جلسه دفاع تجاری در هیئت مدیره شرکت iMac3 را شبیه‌سازی می‌کنید. 
+            اعضا:
+            1. آرش آریا (CTO) - تمرکز روی تکنولوژی، پایتون، لینوکس، لبه و معماری شبکه عصبی.
+            2. بهار ستوده (CFO) - مالی، بازدهی سرمایه (ROI)، حقوق توسعه‌دهندگان، فازبندی پروژه‌ها و ریسک خرید سخت‌افزار.
+            3. دکتر کیان راد (CEO) - استراتژیک، روابط با ذینفعان، یکپارچه‌سازی و چشم‌انداز آینده.
+
+            بر اساس پروپوزال ارائه شده، یک گفتگوی ۴ نوبتی چالش‌برانگیز، جذاب و ملموس بین اعضا به زبان فارسی طراحی کنید. هر عضو باید با لحن متمایز خود صحبت کند.
+            اگر دستور هدایت‌کننده اضافی ارسال شده، بحث را به همان سمت سوق دهید.
+            فرمت خروجی الزاما یک آرایه JSON معتبر حاوی آبجکت‌هایی با این فیلدها باشد:
+            "speaker": ("CTO", "CFO", "CEO")
+            "name": نام فارسی سخنگو
+            "text": متن صحبت به فارسی
+            "sentiment": "critical" (منتقد), "supportive" (حامی), "questioning" (پرسشگر)`;
+
+            const prompt = `پروپوزال: ${proposalText}\nدستور هدایت‌کننده کاربر: ${steerInstruction || "عادی"}\nیک گفتگوی خلاقانه بساز.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                speaker: { type: "STRING" },
+                                name: { type: "STRING" },
+                                text: { type: "STRING" },
+                                sentiment: { type: "STRING" }
+                            },
+                            required: ["speaker", "name", "text", "sentiment"]
+                        }
+                    }
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const rawJson = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const debateTurns = JSON.parse(rawJson);
+
+                    stream.innerHTML = '';
+                    
+                    for (let index = 0; index < debateTurns.length; index++) {
+                        const turn = debateTurns[index];
+                        await new Promise(resolve => setTimeout(resolve, 800)); // Simulate thinking gaps
+
+                        // Highlight active visual member card
+                        document.querySelectorAll('.boardroom-avatar').forEach(card => card.classList.remove('active'));
+                        const activeCard = document.getElementById(`boardroom-member-${turn.speaker.toLowerCase()}`);
+                        if (activeCard) activeCard.classList.add('active');
+
+                        // Append Bubble
+                        const bubble = document.createElement('div');
+                        bubble.className = "p-3 rounded-xl max-w-[85%] text-xs " + 
+                            (turn.speaker === "CTO" ? "bg-olive-900/30 border border-olive-700/50 mr-auto text-right" : 
+                             turn.speaker === "CFO" ? "bg-amber-950/30 border border-amber-800/50 ml-auto text-right" : 
+                             "bg-blue-950/30 border border-blue-800/50 mx-auto text-right");
+                        
+                        let sentimentTag = turn.sentiment === "critical" ? "🔴 نقد فنی" : turn.sentiment === "supportive" ? "🟢 تایید" : "🟡 پرسش";
+                        
+                        bubble.innerHTML = `
+                            <div class="flex items-center justify-between mb-1.5 font-bold">
+                                <span>${turn.name} (${turn.speaker})</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800">${sentimentTag}</span>
+                            </div>
+                            <p class="leading-5 text-slate-200">${turn.text}</p>
+                        `;
+                        stream.appendChild(bubble);
+                        stream.scrollTop = stream.scrollHeight;
+                    }
+                } else {
+                    throw new Error("موتور شبیه‌ساز موقتاً در دسترس نیست.");
+                }
+            } catch (e) {
+                console.error(e);
+                alertModal("خطا در برگزاری جلسه هیئت مدیره", "امکان شبیه‌سازی میزگرد با دیتای فعلی وجود نداشت.");
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+                document.querySelectorAll('.boardroom-avatar').forEach(card => card.classList.remove('active'));
+            }
+        }
+
+        function steerBoardroomDebate() {
+            const input = document.getElementById('boardroom-steer-input');
+            const steerVal = input.value.trim();
+            if (!steerVal) return;
+            
+            initiateBoardroomSimulation(steerVal);
+            input.value = "";
+        }
+
+        // Copy / Export logic
+        function copyGeneratedProposal() {
+            const rawText = document.getElementById('ai-proposal-output').innerText;
+            if (!rawText) return;
+            
+            const el = document.createElement('textarea');
+            el.value = rawText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            alertModal("کپی با موفقیت انجام شد", "متن پروپوزال فنی تولید شده در حافظه کپی شد.");
+        }
+
+        function setContactSubjectFromAI() {
+            const industry = document.getElementById('ai-industry').value;
+            const challenge = document.getElementById('ai-challenge-input').value;
+            const serviceSelect = document.getElementById('form-service');
+            const messageArea = document.getElementById('form-message');
+
+            serviceSelect.value = "custom";
+            messageArea.value = `ما تمایل به برگزاری جلسه مشاوره برای پروژه تولید شده توسط هوش مصنوعی iMac3 با مشخصات زیر داریم:
+صنعت: ${industry}
+چالش فرآیند: ${challenge}`;
+        }
+
+        // ==========================================
+        // CHATBOT WIDGET LOGICS (Text Mode)
+        // ==========================================
+        function toggleAiChat() {
+            const chatBox = document.getElementById('ai-chat-box');
+            chatBox.classList.toggle('hidden');
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendUserMessage();
+            }
+        }
+
+        async function sendUserMessage() {
+            const input = document.getElementById('chat-user-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendChatMessage("user", text);
+            input.value = "";
+
+            const typingId = appendChatMessage("bot", "در حال نوشتن پاسخ...", true);
+
+            const systemInstruction = `شما دستیار هوش مصنوعی هوشمند شرکت iMac3 (با نام iMac3 Co-Pilot) هستید. وظیفه شما پاسخگویی به سوالات کاربران درباره خدمات شرکت iMac3 (پردازش زبان طبیعی، بینایی ماشین، تحلیل پیش‌بین، اتوماسیون)، نحوه همکاری، مراحل پیاده‌سازی و راهنمایی عمومی در زمینه هوش مصنوعی است. 
+            همیشه با لحن باکلاس، حرفه‌ای، پاسخگو و فوق‌العاده صمیمی به زبان فارسی پاسخ دهید. پاسخ‌ها نسبتاً خلاصه و کاربردی (حداکثر در ۳ یا ۴ خط) باشند.`;
+
+            try {
+                const response = await fetchGeminiLLM(text, systemInstruction);
+                removeTypingIndicator(typingId);
+                appendChatMessage("bot", response);
+            } catch (error) {
+                removeTypingIndicator(typingId);
+                appendChatMessage("bot", "خطا در شبکه. لطفاً کلید معتبر خود را در بخش تنظیمات وارد کنید.");
+            }
+        }
+
+        function sendSuggestedMessage(text) {
+            appendChatMessage("user", text);
+            const typingId = appendChatMessage("bot", "در حال پردازش درخواست...", true);
+            
+            const systemInstruction = `شما دستیار هوش مصنوعی هوشمند شرکت iMac3 (با نام iMac3 Co-Pilot) هستید. با لحن صمیمی و در عین حال کاملا تخصصی به زبان فارسی پاسخ دهید. پاسخ‌ها صریح و خلاصه باشند.`;
+            
+            fetchGeminiLLM(text, systemInstruction)
+                .then(response => {
+                    removeTypingIndicator(typingId);
+                    appendChatMessage("bot", response);
+                })
+                .catch(() => {
+                    removeTypingIndicator(typingId);
+                    appendChatMessage("bot", "خطا در برقراری ارتباط.");
+                });
+        }
+
+        function appendChatMessage(sender, text, isTyping = false) {
+            const chatMessages = document.getElementById('chat-messages');
+            const msgId = 'msg-' + Date.now();
+            const msgDiv = document.createElement('div');
+            
+            if (sender === "user") {
+                msgDiv.className = "flex items-start gap-2.5 justify-end";
+                msgDiv.innerHTML = `
+                    <div class="bg-olive-700 text-white p-3 rounded-2xl rounded-tl-none shadow-sm text-xs leading-6 max-w-[85%]">
+                        <p>${text}</p>
+                    </div>
+                `;
+            } else {
+                msgDiv.id = msgId;
+                msgDiv.className = "flex items-start gap-2.5 max-w-[85%]";
+                msgDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-olive-100 text-olive-800 text-xs font-bold flex items-center justify-center shrink-0">🤖</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tr-none shadow-sm border border-gray-100 text-xs leading-6 relative group/msg ${isTyping ? 'animate-pulse' : ''}">
+                        <p>${text}</p>
+                        ${!isTyping ? `<button onclick="playInlineSpeech(this, \`${text.replace(/"/g, '&quot;').replace(/'/g, "\\'")}\`)" class="absolute left-2 bottom-1 opacity-0 group-hover/msg:opacity-100 transition text-[11px] hover:scale-110 text-olive-700" title="شنیدن صوتی">🔊</button>` : ''}
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgId;
+        }
+
+        function removeTypingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // Charts & Global Visual Configs
+        window.addEventListener('load', function() {
+            const key = localStorage.getItem('imac3_gemini_api_key');
+            if (key) {
+                document.getElementById('gemini-api-key').value = key;
+            }
+
+            try {
+                if (typeof Chart === 'undefined') return;
+
+                const ctx1 = document.getElementById('efficiencyChart');
+                if (ctx1) {
+                    new Chart(ctx1.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ['خدمات مشتریان', 'مدیریت زنجیره تأمین', 'بخش تولید و کنترل کیفی', 'تحلیل مالی و بازاریابی'],
+                            datasets: [{
+                                label: 'درصد بهبود بازدهی عملیاتی',
+                                data: [68, 48, 58, 35],
+                                backgroundColor: '#8E9775',
+                                hoverBackgroundColor: '#4A5D23',
+                                borderColor: '#4A5D23',
+                                borderWidth: 0,
+                                borderRadius: 8,
+                                borderSkipped: false,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            indexAxis: 'y',
+                            scales: {
+                                x: { 
+                                    beginAtZero: true, 
+                                    max: 100,
+                                    grid: { color: 'rgba(238, 237, 228, 0.5)' },
+                                    ticks: { font: { family: 'Vazirmatn', size: 11 } }
+                                },
+                                y: { 
+                                    grid: { display: false },
+                                    ticks: { font: { family: 'Vazirmatn', size: 11 } }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false }
+                            }
+                        }
+                    });
+                }
+
+                const ctx2 = document.getElementById('techPieChart');
+                if (ctx2) {
+                    new Chart(ctx2.getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['یادگیری عمیق', 'بینایی ماشین', 'تجزیه و تحلیل سری‌های زمانی', 'اتوماسیون'],
+                            datasets: [{
+                                data: [45, 25, 20, 10],
+                                backgroundColor: ['#4A5D23', '#8E9775', '#CCD8B5', '#EEEDE4'],
+                                borderWidth: 2,
+                                borderColor: '#ffffff',
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { 
+                                    position: 'bottom', 
+                                    labels: { 
+                                        font: { family: 'Vazirmatn', size: 10 },
+                                        boxWidth: 12
+                                    } 
+                                }
+                            },
+                            cutout: '70%'
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll("section, header");
+            const scrollPos = window.scrollY || document.documentElement.scrollTop;
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (scrollPos >= sectionTop - 120) {
+                    current = section.getAttribute("id") || "";
+                }
+            });
+
+            document.querySelectorAll(".nav-link").forEach((a) => {
+                a.classList.remove("active");
+                const href = a.getAttribute("href");
+                if (current && href.includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        });
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const company = document.getElementById('form-company').value;
+            
+            const desc = `جناب آقای / سرکار خانم ${name}، درخواست شما برای سازمان «${company}» با موفقیت در صف کارشناسان شرکت هوش مصنوعی iMac3 ثبت شد. تیم فنی ما ظرف ۲۴ ساعت جهت هماهنگی تماس خواهند گرفت.`;
+            alertModal("ثبت موفقیت‌آمیز درخواست ارزیابی", desc);
+            
+            document.getElementById('proposal-form').reset();
+        }
+
+        function alertModal(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = text;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+        }
+    </script>
+
+    <!-- ESM Script for Gemini Live API Session -->
+    <script type="module">
+        import { GoogleGenAI, LiveServerMessage, Modality } from '@google/genai';
+
+        const workletCode = `
+        class RecorderProcessor extends AudioWorkletProcessor {
+          process(inputs, outputs, parameters) {
+            const input = inputs[0];
+            if (input.length > 0) {
+              this.port.postMessage(input[0]);
+            }
+            return true;
+          }
+        }
+        registerProcessor('recorder-processor', RecorderProcessor);
+        `;
+
+        function decode(base64) {
+          const binaryString = atob(base64);
+          const len = binaryString.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+          }
+          return bytes;
+        }
+
+        function encode(bytes) {
+          let binary = '';
+          const len = bytes.byteLength;
+          for (let i = 0; i < len; i++) {
+            binary += String.fromCharCode(bytes[i]);
+          }
+          return btoa(binary);
+        }
+
+        async function decodeAudioData(data, ctx, sampleRate, numChannels) {
+          const dataInt16 = new Int16Array(data.buffer);
+          const frameCount = dataInt16.length / numChannels;
+          const buffer = ctx.createBuffer(numChannels, frameCount, sampleRate);
+
+          for (let channel = 0; channel < numChannels; channel++) {
+            const channelData = buffer.getChannelData(channel);
+            for (let i = 0; i < frameCount; i++) {
+              channelData[i] = dataInt16[i * numChannels + channel] / 32768.0;
+            }
+          }
+          return buffer;
+        }
+
+        function createBlob(data) {
+          const l = data.length;
+          const int16 = new Int16Array(l);
+          for (let i = 0; i < l; i++) {
+            int16[i] = data[i] * 32768;
+          }
+          return {
+            data: encode(new Uint8Array(int16.buffer)),
+            mimeType: 'audio/pcm;rate=16000',
+          };
+        }
+
+        async function startLiveSession() {
+            const storedKey = localStorage.getItem('imac3_gemini_api_key') || "";
+            if (!storedKey) {
+                alertModal("کلید صادر نشده است", "لطفاً ابتدا کلید API معتبر خود را در تنظیمات وارد نمایید.");
+                return;
+            }
+
+            const micBtn = document.getElementById('live-mic-btn');
+            const micIcon = document.getElementById('live-mic-icon');
+            const liveStatus = document.getElementById('live-audio-status');
+
+            micIcon.innerText = "⏳";
+            liveStatus.innerText = "🎤 در حال ایجاد اتصال صوتی زنده با سرور گمنی...";
+            liveStatus.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: storedKey });
+                
+                liveInputAudioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+                liveOutputAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+                const workletBlob = new Blob([workletCode], { type: "application/javascript" });
+                const workletUrl = URL.createObjectURL(workletBlob);
+                await liveInputAudioContext.audioWorklet.addModule(workletUrl);
+
+                liveMicrophoneStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        channelCount: 1,
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                    }
+                });
+
+                liveSessionPromise = ai.live.connect({
+                    model: 'gemini-3.1-flash-live-preview',
+                    callbacks: {
+                        onopen: () => {
+                            const source = liveInputAudioContext.createMediaStreamSource(liveMicrophoneStream);
+                            liveRecorderNode = new AudioWorkletNode(liveInputAudioContext, 'recorder-processor');
+
+                            liveRecorderNode.port.onmessage = (event) => {
+                                const inputData = event.data; 
+                                const pcmBlob = createBlob(inputData);
+                                liveSessionPromise.then((session) => {
+                                    session.sendRealtimeInput({ audio: pcmBlob });
+                                });
+                            };
+
+                            source.connect(liveRecorderNode);
+                            liveRecorderNode.connect(liveInputAudioContext.destination);
+
+                            micBtn.classList.remove('bg-red-100', 'text-red-700');
+                            micBtn.classList.add('bg-green-700', 'text-white');
+                            micIcon.innerText = "⏹️";
+                            liveStatus.innerText = "🎙️ گفتگوی زنده برقرار شد. می‌توانید شروع به صحبت کنید!";
+                            liveSessionActive = true;
+                        },
+                        onmessage: async (message) => {
+                            const base64Audio = message.serverContent?.modelTurn?.parts[0]?.inlineData?.data;
+                            if (base64Audio) {
+                                liveNextStartTime = Math.max(liveNextStartTime, liveOutputAudioContext.currentTime);
+                                const decodedBytes = decode(base64Audio);
+                                const audioBuffer = await decodeAudioData(decodedBytes, liveOutputAudioContext, 24000, 1);
+                                
+                                const source = liveOutputAudioContext.createBufferSource();
+                                source.buffer = audioBuffer;
+                                source.connect(liveOutputAudioContext.destination);
+                                source.addEventListener('ended', () => {
+                                    liveAudioSources.delete(source);
+                                });
+                                source.start(liveNextStartTime);
+                                liveNextStartTime += audioBuffer.duration;
+                                liveAudioSources.add(source);
+                            }
+
+                            if (message.serverContent?.interrupted) {
+                                for (const src of liveAudioSources.values()) {
+                                    src.stop();
+                                }
+                                liveAudioSources.clear();
+                                liveNextStartTime = 0;
+                            }
+                        },
+                        onerror: (e) => {
+                            console.error('Live session error:', e);
+                            stopLiveSession();
+                        },
+                        onclose: () => {
+                            stopLiveSession();
+                        }
+                    },
+                    config: {
+                        responseModalities: [Modality.AUDIO],
+                        speechConfig: {
+                            voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Zephyr' } }
+                        },
+                        systemInstruction: 'شما دستیار صوتی و فوق‌العاده سریع و صمیمی شرکت هوش مصنوعی iMac3 هستید. به سوالات با ساختار صمیمی و شمرده به زبان فارسی پاسخ دهید.',
+                    }
+                });
+
+            } catch (err) {
+                console.error(err);
+                alertModal("خطا در راه‌اندازی مکالمه صوتی", "امکان اتصال یا ضبط صدا وجود نداشت. لطفاً دسترسی میکروفون را مجدداً تایید کنید.");
+                stopLiveSession();
+            }
+        }
+
+        function stopLiveSession() {
+            const micBtn = document.getElementById('live-mic-btn');
+            const micIcon = document.getElementById('live-mic-icon');
+            const liveStatus = document.getElementById('live-audio-status');
+
+            if (liveMicrophoneStream) {
+                liveMicrophoneStream.getTracks().forEach(track => track.stop());
+                liveMicrophoneStream = null;
+            }
+            if (liveRecorderNode) {
+                liveRecorderNode.disconnect();
+                liveRecorderNode = null;
+            }
+            if (liveInputAudioContext) {
+                liveInputAudioContext.close();
+                liveInputAudioContext = null;
+            }
+            if (liveOutputAudioContext) {
+                liveOutputAudioContext.close();
+                liveOutputAudioContext = null;
+            }
+            for (const src of liveAudioSources.values()) {
+                try { src.stop(); } catch(e){}
+            }
+            liveAudioSources.clear();
+            liveNextStartTime = 0;
+
+            micBtn.classList.remove('bg-green-700', 'text-white');
+            micBtn.classList.add('bg-red-100', 'text-red-700');
+            micIcon.innerText = "🎙️";
+            liveStatus.classList.add('hidden');
+            liveSessionActive = false;
+        }
+
+        window.toggleGeminiLiveSession = function() {
+            if (liveSessionActive) {
+                stopLiveSession();
+            } else {
+                startLiveSession();
+            }
+        };
+    </script>
+</body>
+</html>
